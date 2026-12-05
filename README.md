@@ -43,7 +43,7 @@
 
 Phase 1: Manual API Testing & HTTP Mechanics (Postman)
 
-[ ] Day 1: API Basics, REST Architecture, HTTP Methods (GET, POST, PUT, PATCH, DELETE), Headers, & First Requests on Restful-Booker (/ping, /booking).
+[x] Day 1: API Basics, REST Architecture, HTTP Methods (GET, POST, PUT, PATCH, DELETE), Headers, & First Requests on Restful-Booker (/ping, /booking).
 
 [ ] Day 2: HTTP Status Codes (2xx, 4xx, 5xx), Path vs. Query Parameters, & Auth Token Generation (POST /auth).
 

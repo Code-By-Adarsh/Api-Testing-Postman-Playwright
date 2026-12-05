@@ -1,0 +1,16 @@
+{
+	"id": "80170c35-8624-4a0e-a0ff-25e55a7f11a8",
+	"name": "Restful-Booker Dev",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-05T15:18:51.138Z",
+	"_postman_exported_using": "Postman/12.39.6"
+}
