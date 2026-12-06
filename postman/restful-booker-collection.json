@@ -47,13 +47,70 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/booking/1",
+          "raw": "{{baseUrl}}/booking/3",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "booking",
-            "1"
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Bookings by Query Params",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/booking?firstname=NonExistentName999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ],
+          "query": [
+            {
+              "key": "firstname",
+              "value": "NonExistentName999"
+            },
+            {
+              "key": "lastname",
+              "value": "Wilson",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Auth Token",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth"
           ]
         }
       },
