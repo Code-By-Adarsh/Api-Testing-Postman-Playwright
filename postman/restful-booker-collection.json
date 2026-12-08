@@ -43,17 +43,37 @@
     },
     {
       "name": "Get Booking By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Fetched booking matches created guest\", function () {",
+              "    pm.expect(jsonData.firstname).to.eql(\"Adarsh\");",
+              "    pm.expect(jsonData.bookingdates).to.have.property(\"checkin\");",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/booking/1494",
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "booking",
-            "1494"
+            "{{bookingId}}"
           ]
         }
       },
@@ -89,6 +109,32 @@
     },
     {
       "name": "Create Auth Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.environment.set(\"authToken\",jsonData.token);",
+              "",
+              "pm.test(\"Status code is 2\", ()=>{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "pm.test(\"Auth token is generated and is a non-empty string\", ()=>{",
+              "    pm.expect(jsonData).to.have.property(\"token\");",
+              "    pm.expect(jsonData.token).to.be.a(\"string\").and.not.be.empty;",
+              "})"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
       "request": {
         "auth": {
           "type": "noauth"
@@ -118,6 +164,32 @@
     },
     {
       "name": "Create Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.environment.set(\"bookingId\",jsonData.bookingid);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is under 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test(\"Booking created with valid ID and guest data\", function () {",
+              "    pm.expect(jsonData.bookingid).to.be.a(\"number\");",
+              "    pm.expect(jsonData.booking.firstname).to.eql(\"Adarsh\");",
+              "    pm.expect(jsonData.booking.lastname).to.eql(\"Mishra\");",
+              "});"
+            ]
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disabledSystemHeaders": {
           "accept": true
@@ -158,6 +230,26 @@
     },
     {
       "name": "Full Update Booking (PUT)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Full update applied new totalprice and additionalneeds\", function () {",
+              "    pm.expect(jsonData.totalprice).to.eql(2000);",
+              "    pm.expect(jsonData.additionalneeds).to.eql(\"Dinner\");",
+              "});"
+            ]
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disabledSystemHeaders": {
           "accept": true
@@ -168,7 +260,7 @@
         "header": [
           {
             "key": "Cookie",
-            "value": "token=8087c588a253bab"
+            "value": "token={{authToken}}"
           },
           {
             "key": "Accept",
@@ -185,13 +277,13 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/booking/1494",
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "booking",
-            "1494"
+            "{{bookingId}}"
           ]
         }
       },
@@ -199,6 +291,26 @@
     },
     {
       "name": "Partial Update Booking (PATCH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Partial update changed price without erasing firstname\", function () {",
+              "    pm.expect(jsonData.totalprice).to.eql(2500);",
+              "    pm.expect(jsonData.firstname).to.eql(\"Adarsh\");",
+              "});"
+            ]
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disabledSystemHeaders": {
           "accept": true
@@ -213,7 +325,7 @@
           },
           {
             "key": "Cookie",
-            "value": "token=8087c588a253bab"
+            "value": "token={{authToken}}"
           }
         ],
         "body": {
@@ -226,13 +338,13 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/booking/1494",
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "booking",
-            "1494"
+            "{{bookingId}}"
           ]
         }
       },
@@ -240,6 +352,19 @@
     },
     {
       "name": "Delete Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201 Created (Restful-Booker delete)\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disabledSystemHeaders": {
           "accept": true
@@ -254,17 +379,17 @@
           },
           {
             "key": "Cookie",
-            "value": "token=62c709bba8168cb"
+            "value": "token={{authToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/booking/1494",
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "booking",
-            "1494"
+            "{{bookingId}}"
           ]
         }
       },

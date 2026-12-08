@@ -49,7 +49,7 @@ Phase 1: Manual API Testing & HTTP Mechanics (Postman)
 
 [x] Day 3: Full CRUD Lifecycle (POST → GET → PUT → PATCH → DELETE) using Cookie/Token Authorization.
 
-[ ] Day 4: API Test Case Design — Positive, Negative, Boundary Value, Invalid Payload, & Unauthorized (401/403) Testing + Export Collection v1 to /postman.
+[x] Day 4: API Test Case Design — Positive, Negative, Boundary Value, Invalid Payload, & Unauthorized (401/403) Testing + Export Collection v1 to /postman.
 
 Phase 2: Postman Scripting, Chaining & CLI Execution
 
