@@ -10,8 +10,8 @@
 
 | Phase | Focus Area | Target Days | Status | Deliverable |
 | :--- | :--- | :---: | :---: | :--- |
-| **Phase 1** | Manual API Testing & Test Design (Postman) | Days 1–4 | 🟡 In Progress | Test Scenarios & Bug Logs |
-| **Phase 2** | Postman Scripting, Chaining & Newman CLI | Days 5–8 | ⚪ Not Started | Exported Collection & Env JSONs |
+| **Phase 1** | Manual API Testing & Test Design (Postman) | Days 1–4 | 🟢 Completed | Test Scenarios & Bug Logs |
+| **Phase 2** | Postman Scripting, Chaining & Newman CLI | Days 5–8 | 🟡 In Progress | Exported Collection & Env JSONs |
 | **Phase 3** | Playwright + JS API Automation Core | Days 9–14 | ⚪ Not Started | Automated CRUD & Auth `.spec.js` Suite |
 | **Phase 4** | Framework Architecture & Hybrid UI+API | Days 15–18 | ⚪ Not Started | Reusable API Clients, Fixtures & `.env` |
 | **Phase 5** | CI/CD, Reporting & Interview Readiness | Days 19–21 | ⚪ Not Started | GitHub Actions Pipeline & HTML Reports |
@@ -53,7 +53,7 @@ Phase 1: Manual API Testing & HTTP Mechanics (Postman)
 
 Phase 2: Postman Scripting, Chaining & CLI Execution
 
-[ ] Day 5: Postman Variables Hierarchy (Global, Collection, Environment) & Dynamic Variables ({{$randomFirstName}}, timestamps).
+[x] Day 5: Postman Variables Hierarchy (Global, Collection, Environment) & Dynamic Variables ({{$randomFirstName}}, timestamps).
 
 [ ] Day 6: Pre-request & Post-response Scripts in JavaScript — Writing pm.test() assertions for status codes, response time, and JSON body values.
 
