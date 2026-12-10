@@ -1,0 +1,20 @@
+[
+  {
+    "guestFirst": "Rohan",
+    "guestLast": "Sharma",
+    "guestPrice": 1800,
+    "guestNeeds": "Breakfast"
+  },
+  {
+    "guestFirst": "Priya",
+    "guestLast": "Patel",
+    "guestPrice": 3200,
+    "guestNeeds": "Airport Pickup"
+  },
+  {
+    "guestFirst": "Vikram",
+    "guestLast": "Verma",
+    "guestPrice": 4500,
+    "guestNeeds": "Late Checkout"
+  }
+]

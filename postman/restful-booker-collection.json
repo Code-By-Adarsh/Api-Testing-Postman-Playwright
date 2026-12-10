@@ -147,6 +147,69 @@
       ]
     },
     {
+      "name": "Data-Driven Tests",
+      "item": [
+        {
+          "name": "DDT - Create Booking From File",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"DDT Booking created for \" + pm.iterationData.get(\"guestFirst\"), function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(jsonData.booking.firstname).to.eql(pm.iterationData.get(\"guestFirst\"));",
+                  "    pm.expect(jsonData.booking.lastname).to.eql(pm.iterationData.get(\"guestLast\"));",
+                  "    pm.expect(jsonData.booking.totalprice).to.eql(Number(pm.iterationData.get(\"guestPrice\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"{{guestFirst}}\",\r\n  \"lastname\": \"{{guestLast}}\",\r\n  \"totalprice\": {{guestPrice}},\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-15\",\r\n    \"checkout\": \"2026-12-20\"\r\n  },\r\n  \"additionalneeds\": \"{{guestNeeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Health Check - Ping",
       "request": {
         "method": "GET",
@@ -286,6 +349,36 @@
               "    pm.expect(jsonData.bookingid).to.be.a(\"number\");",
               "    pm.expect(jsonData.booking.firstname).to.eql(pm.environment.get(\"dynamicFirstName\"));",
               "    pm.expect(jsonData.booking.totalprice).to.eql(Number(pm.environment.get(\"dynamicPrice\")));",
+              "});",
+              "",
+              "const bookingSchema = {",
+              "  type: \"object\",",
+              "  required: [\"bookingid\", \"booking\"],",
+              "  properties: {",
+              "    bookingid: { type: \"number\" },",
+              "    booking: {",
+              "      type: \"object\",",
+              "      required: [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\"],",
+              "      properties: {",
+              "        firstname: { type: \"string\" },",
+              "        lastname: { type: \"string\" },",
+              "        totalprice: { type: \"number\" },",
+              "        depositpaid: { type: \"boolean\" },",
+              "        bookingdates: {",
+              "          type: \"object\",",
+              "          required: [\"checkin\", \"checkout\"],",
+              "          properties: {",
+              "            checkin: { type: \"string\" },",
+              "            checkout: { type: \"string\" }",
+              "          }",
+              "        }",
+              "      }",
+              "    }",
+              "  }",
+              "};",
+              "",
+              "pm.test(\"Response matches Create Booking JSON Schema contract\", function () {",
+              "    pm.response.to.have.jsonSchema(bookingSchema);",
               "});"
             ]
           }
