@@ -11,8 +11,8 @@
 | Phase | Focus Area | Target Days | Status | Deliverable |
 | :--- | :--- | :---: | :---: | :--- |
 | **Phase 1** | Manual API Testing & HTTP Mechanics (Postman) | Days 1–3 | 🟢 Completed | Manual CRUD & Auth Scenarios |
-| **Phase 2** | Postman Automation, Chaining & Newman CLI | Days 4–6 | 🟡 In Progress | Chained Scripts, Negative Suite & CI/CD |
-| **Phase 3** | Playwright + JS API Automation Core | Days 7–12 | ⚪ Not Started | Automated CRUD & Auth `.spec.js` Suite |
+| **Phase 2** | Postman Automation, Chaining & Newman CLI | Days 4–6 | 🟢 Completed | Chained Scripts, Negative Suite & CI/CD |
+| **Phase 3** | Playwright + JS API Automation Core | Days 7–12 | 🟡 In Progress | Automated CRUD & Auth `.spec.js` Suite |
 | **Phase 4** | Framework Architecture & Hybrid UI+API | Days 13–16 | ⚪ Not Started | Reusable API Clients, Fixtures & `.env` |
 | **Phase 5** | CI/CD, Mocking & Portfolio Polish | Days 17–19 | ⚪ Not Started | GitHub Actions Pipeline & HTML Reports |
 
