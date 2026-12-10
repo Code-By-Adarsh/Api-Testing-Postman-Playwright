@@ -55,7 +55,7 @@ Phase 2: Postman Scripting, Chaining & CLI Execution
 
 [x] Day 5: Dynamic Pre-Request Test Data ($randomFirstName, randomized pricing), Negative API Testing (403, 404, 500 validation bug catch), & Newman CLI Execution (newman run — 15/15 assertions passed).
 
-[ ] Day 6: Data-Driven Testing (CSV/JSON in Runner & Newman), JSON Schema Validation, Newman HTML Report (htmlextra), & GitHub Actions CI/CD Pipeline.
+[x] Day 6: Data-Driven Testing (CSV/JSON in Runner & Newman), JSON Schema Validation, Newman HTML Report (htmlextra), & GitHub Actions CI/CD Pipeline.
 
 Phase 3: Playwright + JavaScript API Automation Core
 
