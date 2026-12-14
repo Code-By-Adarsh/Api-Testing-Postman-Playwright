@@ -59,7 +59,7 @@ Phase 2: Postman Scripting, Chaining & CLI Execution
 
 Phase 3: Playwright + JavaScript API Automation Core
 
-[ ] Day 7: Initialize Playwright (npm init playwright@latest), project setup, playwright.config.js (baseURL, extraHTTPHeaders), & first request.get() test.
+[x] Day 7: Initialize Playwright (npm init playwright@latest), project setup, playwright.config.js (baseURL, extraHTTPHeaders), & first request.get() test.
 
 [ ] Day 8: Automating POST requests, sending JSON payloads, validating response status & headers, and parsing await response.json().
 
